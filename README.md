@@ -1,7 +1,7 @@
 # Savera Botánico — Sitio Web oficial
 
-Sitio web de una página para **Savera Botánico — Alcohol Herbal** (50 ml, uso externo):
-alivio y bienestar para tu cuerpo, con extracto de cannabis, romero, mentol y alcanfor.
+Sitio web de una página para **Savera Botánico — Shampoo Herbal** (50 ml, sin sulfatos):
+cabello fuerte y raíz viva, con extracto de cannabis, romero y mentol.
 
 Diseño premium dark-botanical, responsivo e interactivo, construido con **HTML + CSS + JavaScript
 vanilla** — sin frameworks, sin dependencias, carga instantánea.
@@ -15,7 +15,9 @@ vanilla** — sin frameworks, sin dependencias, carga instantánea.
 | ✨ **Partículas** | Lienzo con polen dorado y verde que flota en el hero (pausado fuera de pantalla). |
 | 🌊 **Float & shine** | El frasco flota suavemente con brillo especular recorriendo el vidrio. |
 | 📜 **Reveal on scroll** | Secciones que entran con desplazamiento escalonado (IntersectionObserver). |
-| 🎠 **Slider** | Testimonios con auto-play, dots, botones y swipe táctil. |
+| 🌊 **Float & shine** | El frasco flota suavemente con brillo especular recorriendo el vidrio. |
+| 🌈 **Degradado animado** | El titular "raíz viva" cambia de color con un gradiente en movimiento. |
+| 💛 **Botón pulsante** | El CTA principal emite un pulso dorado para atraer la atención. |
 | 🔢 **Contadores** | Cifras animadas al entrar en pantalla. |
 | 🖱️ **Cursor custom** | Cursor personalizado con anillo que reacciona a elementos interactivos. |
 | 🃏 **Marquee** | Banda dorada infinita con pausa al hover. |
@@ -37,14 +39,14 @@ savera web/
 
 ## 🧩 Secciones
 
-1. **Hero** — titular con animación, frasco 3D flotante, chips flotantes
+1. **Hero** — titular con degradado animado, frasco 3D flotante, chips flotantes
 2. **Marquee** — beneficios en movimiento
 3. **Producto** — visor 360° arrastrable + especificaciones
 4. **Beneficios** — 4 tarjetas con tilt + contadores
 5. **Ingredientes** — acordeón interactivo con cada activo
-6. **Modo de uso** — 3 pasos + aviso de precauciones
+6. **Modo de uso** — 3 pasos + consejo
 7. **Galería** — 4 ángulos con parallax y tilt
-8. **Testimonios** — carrusel automático
+8. **Banner CTA** — llamada a la acción con fondo dorado
 9. **FAQ** — acordeón de 6 preguntas
 10. **Contacto** — formulario validado en cliente
 11. **Footer** — enlaces + avisos legales

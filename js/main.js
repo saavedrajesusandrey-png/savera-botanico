@@ -301,43 +301,6 @@
   setupAccordion(".ing__item", ".ing__btn", ".ing__body", true);
   setupAccordion(".acc__item", ".acc__btn", ".acc__body", true);
 
-  /* ---------- Slider de testimonios ---------- */
-  const track = $("#sliderTrack");
-  if (track) {
-    const slides = $$(".slide", track);
-    const dotsWrap = $("#sliderDots");
-    let i = 0, timer = null;
-
-    slides.forEach((_, k) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.setAttribute("aria-label", `Ir al testimonio ${k + 1}`);
-      b.addEventListener("click", () => { go(k); restart(); });
-      dotsWrap.appendChild(b);
-    });
-    const dots = $$("button", dotsWrap);
-
-    const go = n => {
-      i = (n + slides.length) % slides.length;
-      track.style.transform = `translateX(-${i * 100}%)`;
-      dots.forEach((d, k) => d.classList.toggle("is-active", k === i));
-    };
-    const restart = () => { clearInterval(timer); if (!prefersReduced) timer = setInterval(() => go(i + 1), 6000); };
-
-    $("#prevBtn")?.addEventListener("click", () => { go(i - 1); restart(); });
-    $("#nextBtn")?.addEventListener("click", () => { go(i + 1); restart(); });
-
-    // Swipe táctil
-    let tx = 0;
-    track.addEventListener("touchstart", e => tx = e.touches[0].clientX, { passive: true });
-    track.addEventListener("touchend", e => {
-      const dx = e.changedTouches[0].clientX - tx;
-      if (Math.abs(dx) > 45) { go(i + (dx < 0 ? 1 : -1)); restart(); }
-    }, { passive: true });
-
-    go(0); restart();
-  }
-
   /* ---------- Formulario de contacto ---------- */
   const form = $("#contactForm");
   if (form) {
