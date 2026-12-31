@@ -26,8 +26,11 @@
   let lastY = 0;
   const onScrollHeader = () => {
     const y = scrollY;
+    const menuOpen = header?.classList.contains("is-menu-open");
     header?.classList.toggle("is-scrolled", y > 24);
-    if (y > 420 && y > lastY + 4) header?.classList.add("is-hidden");
+    // Con el menú abierto el header nunca se auto-oculta (rompería el nav fixed)
+    if (menuOpen) header?.classList.remove("is-hidden");
+    else if (y > 420 && y > lastY + 4) header?.classList.add("is-hidden");
     else if (y < lastY - 4 || y < 420) header?.classList.remove("is-hidden");
     lastY = y;
   };
@@ -51,16 +54,24 @@
   const closeNav = () => {
     burger?.setAttribute("aria-expanded", "false");
     nav?.classList.remove("is-open");
+    header?.classList.remove("is-menu-open");
     document.body.style.overflow = "";
+    onScrollHeader();
+  };
+  const openNav = () => {
+    burger?.setAttribute("aria-expanded", "true");
+    nav?.classList.add("is-open");
+    header?.classList.add("is-menu-open");
+    document.body.style.overflow = "hidden";
   };
   burger?.addEventListener("click", () => {
     const open = burger.getAttribute("aria-expanded") === "true";
-    burger.setAttribute("aria-expanded", String(!open));
-    nav?.classList.toggle("is-open", !open);
-    document.body.style.overflow = open ? "" : "hidden";
+    open ? closeNav() : openNav();
   });
   $$(".nav a").forEach(a => a.addEventListener("click", closeNav));
   addEventListener("keydown", e => e.key === "Escape" && closeNav());
+  // Al cambiar a escritorio, cierra el menú si quedó abierto
+  addEventListener("resize", () => { if (innerWidth > 920) closeNav(); });
 
   /* ---------- Cursor personalizado ---------- */
   const cursor = $(".cursor");
