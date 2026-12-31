@@ -120,6 +120,22 @@
     });
   }
 
+  /* ---------- Frasco del hero: gira solo 360° ---------- */
+  const heroStack = $(".stage__stack");
+  if (heroStack) {
+    const frames = $$(".stage__img", heroStack);
+    let hf = 0;
+    if (frames.length > 1 && !prefersReduced) {
+      // precarga las vistas para que el cruce sea instantáneo
+      frames.forEach(im => { const p = new Image(); p.src = im.src; });
+      setInterval(() => {
+        frames[hf].classList.remove("is-active");
+        hf = (hf + 1) % frames.length;
+        frames[hf].classList.add("is-active");
+      }, 1600);
+    }
+  }
+
   /* ---------- Visor 360° ---------- */
   const frame = $("#viewerFrame");
   if (frame) {
@@ -135,16 +151,25 @@
       dots.forEach((d, k) => d.classList.toggle("is-active", k === idx));
     };
 
-    // Rotación automática suave
-    let autoTimer = null;
+    // Rotación automática suave (siempre vuelve tras dejar de interactuar)
+    let autoTimer = null, resumeTimer = null;
     const startAuto = () => {
       if (prefersReduced) return;
       clearInterval(autoTimer);
       autoTimer = setInterval(() => { if (auto && !dragging) show(idx + 1); }, 2600);
     };
+    const scheduleResume = () => {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => { auto = true; startAuto(); }, 5000);
+    };
     startAuto();
 
-    const stopAuto = () => { auto = false; clearInterval(autoTimer); hint?.classList.add("is-gone"); };
+    const stopAuto = () => {
+      auto = false;
+      clearInterval(autoTimer);
+      hint?.classList.add("is-gone");
+      scheduleResume(); // gira solo otra vez a los 5 s
+    };
 
     frame.addEventListener("pointerdown", e => {
       dragging = true; startX = e.clientX; startIdx = idx;
@@ -213,8 +238,8 @@
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.gold
-          ? `rgba(232,185,35,${p.a * tw})`
-          : `rgba(127,216,171,${p.a * tw})`;
+          ? `rgba(216,164,18,${p.a * tw})`
+          : `rgba(11,122,75,${p.a * tw})`;
         ctx.fill();
       });
       raf = requestAnimationFrame(draw);
