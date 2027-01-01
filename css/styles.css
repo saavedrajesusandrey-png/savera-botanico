@@ -75,7 +75,7 @@ p { margin: 0; }
 .section__head { max-width: 720px; margin: 0 auto clamp(40px, 6vw, 68px); text-align: center; }
 .section__head--left { margin-inline: 0; text-align: left; }
 .section__head--left .eyebrow::before { display: none; }
-.section__title { font-size: clamp(2rem, 4.6vw, 3.4rem); letter-spacing: -.01em; }
+.section__title { font-size: clamp(2.15rem, 5.2vw, 3.9rem); letter-spacing: -.015em; }
 .section__title em {
   font-style: italic;
   background: linear-gradient(95deg, var(--green) 0%, #16c98a 22%, #d99b0b 52%, var(--gold-deep) 74%, var(--green) 100%);
@@ -329,7 +329,7 @@ body:has(.nav.is-open) .wa-float { opacity: 0; pointer-events: none; transform: 
   display: grid; grid-template-columns: 1.05fr .95fr;
   gap: clamp(2rem, 5vw, 5rem); align-items: center;
 }
-.hero__title { font-size: clamp(2.7rem, 6.4vw, 5.1rem); letter-spacing: -.02em; color: var(--ink); }
+.hero__title { font-size: clamp(3rem, 7.2vw, 5.8rem); letter-spacing: -.025em; color: var(--ink); }
 .hero__title .line { display: block; overflow: hidden; }
 .hero__title .line > span { display: block; animation: rise 1s var(--ease) both; }
 .hero__title .line:nth-child(2) > span { animation-delay: .12s; }
@@ -438,6 +438,10 @@ body:has(.nav.is-open) .wa-float { opacity: 0; pointer-events: none; transform: 
 }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 .marquee__track i { font-style: normal; color: rgba(255,255,255,.75); }
+.marquee__track span:nth-of-type(even) {
+  color: transparent; -webkit-text-stroke: 1.1px rgba(255,255,255,.9);
+  text-shadow: none;
+}
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes marqueeBg { to { background-position: 200% 0; } }
 
@@ -790,38 +794,68 @@ body:has(.nav.is-open) .wa-float { opacity: 0; pointer-events: none; transform: 
 .g-card figcaption span { color: var(--gold-hi); font-family: var(--font-display); font-size: .95px; font-size: .95rem; }
 .g-card--tall { margin-top: 2.6rem; }
 
-/* ---------- Banner CTA ---------- */
+/* ---------- Banner CTA: panel flotante esmeralda ---------- */
+.cta-wrap {
+  padding: clamp(48px, 7vw, 96px) 0;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, var(--bg) 100%);
+}
 .cta-banner {
-  position: relative; overflow: hidden;
-  padding: clamp(64px, 9vw, 110px) 0;
-  background: linear-gradient(120deg, var(--gold-hi), var(--gold) 45%, #d9a412 75%, var(--green-hi) 160%);
-  color: #14230f;
-  text-align: center;
-  border-block: 1px solid rgba(11,60,38,.15);
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(52px, 8vw, 96px) clamp(1.4rem, 5vw, 4rem);
+  border-radius: clamp(30px, 4vw, 48px);
+  text-align: center; color: var(--cream);
+  background:
+    radial-gradient(72% 100% at 10% -12%, rgba(232,185,35,.45), transparent 58%),
+    radial-gradient(64% 92% at 104% 112%, rgba(16,185,129,.55), transparent 62%),
+    radial-gradient(100% 120% at 50% 128%, rgba(4,16,11,.8), transparent 72%),
+    linear-gradient(140deg, #0a3d26 0%, #0b7a4b 54%, #065534 100%);
+  border: 1px solid rgba(232,185,35,.5);
+  box-shadow:
+    0 64px 120px -64px rgba(6,43,26,.95),
+    inset 0 1px 0 rgba(255,255,255,.25),
+    inset 0 0 0 1px rgba(255,255,255,.06);
 }
-.cta-banner::before, .cta-banner::after {
-  content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+.cta-banner__ray {
+  position: absolute; z-index: 0; pointer-events: none;
+  left: -30%; top: -120%; width: 160%; height: 240%;
+  background: conic-gradient(from 180deg at 50% 50%,
+    transparent 0deg, rgba(255,255,255,.10) 16deg, transparent 34deg,
+    rgba(255,255,255,.08) 60deg, transparent 86deg,
+    rgba(255,255,255,.11) 118deg, transparent 148deg,
+    rgba(255,255,255,.09) 194deg, transparent 230deg,
+    rgba(255,255,255,.10) 286deg, transparent 328deg);
+  animation: spin 70s linear infinite;
 }
-.cta-banner::before {
-  width: 420px; height: 420px; top: -180px; left: -120px;
-  background: radial-gradient(circle, rgba(255,255,255,.55), transparent 65%);
-  animation: drift 12s ease-in-out infinite alternate;
+.cta-banner__shine {
+  position: absolute; top: -20%; bottom: -20%; width: 38%; left: -60%; z-index: 1;
+  pointer-events: none; transform: skewX(-16deg);
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.17), transparent);
+  animation: ctaShine 8s var(--ease) infinite;
 }
-.cta-banner::after {
-  width: 360px; height: 360px; bottom: -160px; right: -90px;
-  background: radial-gradient(circle, rgba(14,92,58,.3), transparent 65%);
-  animation: drift 15s 1.5s ease-in-out infinite alternate-reverse;
+@keyframes ctaShine { 0% { left: -60%; } 62%, 100% { left: 160%; } }
+
+.cta-banner__inner { position: relative; z-index: 2; display: grid; justify-items: center; gap: 1.15rem; }
+.cta-banner__kicker {
+  font-size: .72rem; font-weight: 800; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--gold-hi); padding: .55em 1.3em; border-radius: 999px;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(232,185,35,.55);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
 }
-.cta-banner__inner { position: relative; z-index: 2; display: grid; justify-items: center; gap: 1.1rem; }
-.cta-banner h2 {
-  font-size: clamp(2.2rem, 5.5vw, 4rem); color: #14230f;
+.cta-banner h2 { font-size: clamp(2.3rem, 5.6vw, 4.2rem); color: #fff; letter-spacing: -.015em; }
+.cta-banner h2 em {
+  font-style: italic;
+  background: linear-gradient(95deg, var(--gold-hi) 0%, var(--gold) 55%, #ffe9a3 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent !important; -webkit-text-fill-color: transparent;
 }
-.cta-banner h2 em { font-style: italic; color: #0b5d3a; }
-.cta-banner p { font-size: clamp(1rem, 2vw, 1.15rem); font-weight: 600; color: rgba(20,35,15,.82); max-width: 46ch; }
-.cta-banner .btn--pulse { animation-name: btnPulseDark; }
-@keyframes btnPulseDark {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(4,16,11,.45); }
-  60%      { box-shadow: 0 0 0 16px rgba(4,16,11,0); }
+.cta-banner p { font-size: clamp(1rem, 2vw, 1.14rem); font-weight: 500; color: rgba(245,241,230,.88); max-width: 54ch; }
+.cta-banner p strong { color: var(--gold-hi); font-weight: 800; }
+.cta-banner__actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: .9rem; }
+.cta-banner .btn--pulse { animation-name: btnPulseGold; }
+@keyframes btnPulseGold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232,185,35,.55); }
+  60%      { box-shadow: 0 0 0 18px rgba(232,185,35,0); }
 }
 
 /* ---------- FAQ ---------- */
@@ -902,11 +936,24 @@ body:has(.nav.is-open) .wa-float { opacity: 0; pointer-events: none; transform: 
 
 /* ---------- Footer ---------- */
 .footer {
+  position: relative; overflow: hidden;
   background: linear-gradient(180deg, #062b1a, #04150d);
   border-top: 1px solid rgba(255,255,255,.08);
   padding-top: clamp(3rem, 6vw, 4.5rem);
   color: rgba(245,241,230,.8);
 }
+.footer::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; z-index: 3;
+  background: linear-gradient(90deg, transparent, var(--gold) 22%, #16c98a 52%, var(--gold) 78%, transparent);
+  opacity: .85;
+}
+.footer__mark {
+  position: absolute; left: 50%; bottom: -.16em; translate: -50% 0; z-index: 0;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(5rem, 21vw, 17rem); line-height: .78; letter-spacing: .05em;
+  color: rgba(255,255,255,.05); pointer-events: none; user-select: none;
+}
+.footer__grid, .footer__bottom { position: relative; z-index: 1; }
 .footer .logo__leaf { fill: var(--gold); }
 .footer .logo__leaf .logo__vein { stroke: #062b1a; }
 .footer .logo__text strong { color: var(--cream); }
@@ -931,9 +978,162 @@ body:has(.nav.is-open) .wa-float { opacity: 0; pointer-events: none; transform: 
 }
 .footer__made { color: var(--gold-hi); }
 
-/* ---------- Reveal on scroll ---------- */
-[data-reveal] { opacity: 0; transform: translateY(34px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-[data-reveal].is-visible { opacity: 1; transform: none; }
+/* ============================================================
+   ACABADO PREMIUM — toques 2027
+   ============================================================ */
+
+/* ---------- Scrollbar a medida ---------- */
+html { scrollbar-width: thin; scrollbar-color: var(--green) var(--bg-3); }
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--green), var(--gold-deep));
+  border-radius: 99px; border: 3px solid var(--bg-2);
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--green-hi), var(--gold)); }
+
+/* ---------- Brillo de porcelana al pasar el cursor ---------- */
+.btn::after {
+  content: ""; position: absolute; top: -25%; bottom: -25%; left: -75%; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.62), transparent);
+  transform: skewX(-20deg); pointer-events: none; transition: left .7s var(--ease);
+}
+.btn:hover::after { left: 145%; }
+
+/* ---------- Eyebrow tipo píldora con punto pulsante ---------- */
+.eyebrow--pill {
+  gap: .7em; padding: .58em 1.3em; margin-bottom: 1.5rem;
+  background: rgba(255,255,255,.74); border: 1px solid rgba(11,122,75,.22);
+  border-radius: 999px; font-size: .72rem; letter-spacing: .18em;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 16px 34px -24px rgba(11,60,38,.8), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.eyebrow--pill::before { display: none; }
+.eyebrow__dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  background: var(--green-hi); animation: dotPing 2.4s ease-out infinite;
+}
+@keyframes dotPing {
+  0% { box-shadow: 0 0 0 0 rgba(16,185,129,.6); }
+  70% { box-shadow: 0 0 0 11px rgba(16,185,129,0); }
+  100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+}
+
+/* ---------- Aurora mesh del hero ---------- */
+.hero__mesh {
+  position: absolute; inset: -12%; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(38% 46% at 18% 26%, rgba(16,185,129,.32), transparent 62%),
+    radial-gradient(34% 42% at 84% 20%, rgba(232,185,35,.28), transparent 64%),
+    radial-gradient(44% 46% at 70% 86%, rgba(11,122,75,.22), transparent 66%),
+    radial-gradient(32% 38% at 26% 90%, rgba(247,217,122,.34), transparent 68%);
+  filter: blur(18px);
+  animation: meshDrift 24s ease-in-out infinite alternate;
+}
+@keyframes meshDrift {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  50%  { transform: translate3d(-2.5%, 2%, 0) scale(1.07); }
+  100% { transform: translate3d(2.5%, -2%, 0) scale(1.03); }
+}
+.hero__glow--3 {
+  width: 26vw; height: 26vw; top: 34%; left: 40%;
+  background: rgba(247,217,122,.3); animation: drift 17s 3s ease-in-out infinite alternate;
+}
+
+/* ---------- Line-art botánico de fondo ---------- */
+.hero__botanical { position: absolute; z-index: 1; pointer-events: none; color: rgba(11,122,75,.34); }
+.hero__botanical--1 {
+  width: clamp(190px, 24vw, 340px); right: -3%; bottom: -12%;
+  rotate: 10deg; opacity: .85;
+  animation: leafFloat 20s ease-in-out infinite;
+}
+
+/* ---------- Anillo punteado alrededor del frasco ---------- */
+.stage__ring {
+  position: absolute; inset: 0; margin: auto;
+  width: min(500px, 94%); aspect-ratio: 1; z-index: 0;
+  color: rgba(11,122,75,.4); pointer-events: none;
+  animation: spin 46s linear infinite;
+}
+@keyframes spin { to { rotate: 360deg; } }
+
+/* ---------- Sello circular giratorio ---------- */
+.hero__seal {
+  position: absolute; z-index: 5; left: -4%; bottom: 2%;
+  width: clamp(118px, 15vw, 166px); aspect-ratio: 1;
+  padding: 7px; border-radius: 50%;
+  color: var(--green);
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 24px 50px -22px rgba(11,60,38,.7), inset 0 0 0 1px rgba(232,185,35,.6);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  animation: spin 34s linear infinite;
+}
+.hero__seal-text {
+  font-family: var(--font-body); font-size: 12px; font-weight: 800;
+  letter-spacing: .05em; fill: var(--green);
+}
+.hero__seal-leaf { fill: var(--gold-deep); }
+
+/* ---------- Chip de precio dorado ---------- */
+.float-chip--price {
+  top: 3%; right: -3%; bottom: auto; left: auto;
+  flex-direction: column; align-items: flex-start; gap: .15em;
+  padding: .72em 1.2em; border-radius: 18px;
+  background: linear-gradient(150deg, #ffffff, #fffdf3);
+  border: 1px solid rgba(232,185,35,.65);
+  box-shadow: 0 20px 42px -20px rgba(168,124,10,.75), inset 0 1px 0 #fff;
+  animation-delay: .9s;
+}
+.float-chip__from {
+  font-size: .6rem; font-weight: 800; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--text-dim);
+}
+.float-chip--price strong {
+  font-family: var(--font-display); font-size: 1.55rem; line-height: 1; font-weight: 700;
+  background: linear-gradient(95deg, var(--green), #d99b0b);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Remate dorado bajo los títulos ---------- */
+.section__head::after {
+  content: ""; display: block; width: 154px; height: 2px; margin: 1.7rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  border-radius: 2px;
+}
+.section__head--left::after { margin-inline: 0; }
+
+/* ---------- Tarjetas de catálogo: acabado galería ---------- */
+.p-card {
+  border-radius: 32px;
+  box-shadow: 0 32px 64px -42px rgba(11,60,38,.6), 0 2px 8px rgba(11,60,38,.05);
+}
+.p-card::before {
+  content: ""; position: absolute; inset: 0; z-index: 6; border-radius: inherit; padding: 3px;
+  background: conic-gradient(from 210deg, var(--gold), #16c98a, var(--gold-deep), var(--green-hi), var(--gold));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0; transition: opacity .45s var(--ease); pointer-events: none;
+}
+.p-card:hover::before { opacity: 1; }
+.p-card:hover { transform: translateY(-14px); box-shadow: 0 54px 84px -42px rgba(11,122,75,.55); }
+.p-card--alt:hover { box-shadow: 0 54px 84px -42px rgba(168,124,10,.5); }
+.p-card__media::before {
+  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), inset 0 -70px 80px -60px rgba(0,0,0,.75);
+}
+.p-card__price {
+  box-shadow: 0 14px 30px -12px rgba(0,0,0,.65), inset 0 1.5px 0 rgba(255,255,255,.85), inset 0 -2px 6px rgba(120,86,0,.35);
+}
+
+/* ---------- Reveal con desenfoque ---------- */
+[data-reveal] {
+  opacity: 0; transform: translateY(36px); filter: blur(10px);
+  transition: opacity .95s var(--ease), transform .95s var(--ease), filter .95s var(--ease);
+}
+[data-reveal].is-visible { opacity: 1; transform: none; filter: none; }
 .cards [data-reveal]:nth-child(2), .steps [data-reveal]:nth-child(2), .gallery__grid [data-reveal]:nth-child(2) { transition-delay: .1s; }
 .cards [data-reveal]:nth-child(3), .steps [data-reveal]:nth-child(3), .gallery__grid [data-reveal]:nth-child(3) { transition-delay: .2s; }
 .cards [data-reveal]:nth-child(4), .gallery__grid [data-reveal]:nth-child(4) { transition-delay: .3s; }
@@ -974,6 +1174,13 @@ body:has(.nav.is-open) .wa-float { opacity: 0; pointer-events: none; transform: 
   .contact__grid { grid-template-columns: 1fr; }
   .section__head--left { text-align: center; margin-inline: auto; }
   .section__head--left .eyebrow::before { display: block; }
+  .section__head--left::after { margin-inline: auto; }
+
+  /* Premium: hero apilado */
+  .stage__ring { width: min(400px, 78%); }
+  .hero__seal { width: clamp(104px, 20vw, 140px); left: -2%; bottom: 0; }
+  .float-chip--price { right: 2%; top: 0; }
+  .hero__botanical--1 { opacity: .55; right: -12%; width: clamp(170px, 34vw, 280px); }
 }
 
 @media (max-width: 640px) {
@@ -988,6 +1195,15 @@ body:has(.nav.is-open) .wa-float { opacity: 0; pointer-events: none; transform: 
   .hero { padding-bottom: 80px; }
   .scroll-hint { display: none; }
   .float-chip { font-size: .72rem; padding: .5em .9em; }
+  .float-chip--1 { left: 0; }
+  .float-chip--2 { right: 0; }
+  .float-chip--price { right: 0; top: -2%; }
+  .hero__seal { width: 104px; left: -4%; bottom: -2%; }
+  .stage__ring { width: min(330px, 84%); }
+  .hero__botanical--1 { display: none; }
+  .cta-banner { border-radius: 26px; padding-inline: 1.2rem; }
+  .cta-banner__actions { width: 100%; }
+  .cta-banner__actions .btn { width: 100%; }
   .viewer__specs { grid-template-columns: repeat(3, 1fr); }
 }
 
