@@ -43,7 +43,8 @@
       </a>
 
       <nav class="nav" id="nav" aria-label="Navegación principal">
-        <a href="#producto" class="nav__link">Producto</a>
+        <a href="#catalogo" class="nav__link">Productos</a>
+        <a href="#producto" class="nav__link">360°</a>
         <a href="#beneficios" class="nav__link">Beneficios</a>
         <a href="#ingredientes" class="nav__link">Ingredientes</a>
         <a href="#uso" class="nav__link">Modo de uso</a>
@@ -55,6 +56,7 @@
         <span></span><span></span><span></span>
       </button>
     </div>
+    <div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
   </header>
 
   <main>
@@ -84,11 +86,11 @@
           </p>
 
           <div class="hero__actions" data-reveal>
-            <a href="#producto" class="btn btn--gold btn--lg btn--pulse">
-              Ver en 3D
+            <a href="#catalogo" class="btn btn--gold btn--lg btn--pulse">
+              Ver productos
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a href="#beneficios" class="btn btn--ghost btn--lg">Descubrir beneficios</a>
+            <a href="#producto" class="btn btn--ghost btn--lg">Girar en 360°</a>
           </div>
 
           <ul class="hero__badges" data-reveal>
@@ -133,19 +135,162 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
         <span>Sin sulfatos</span><i>✦</i>
-        <span>Con extracto de cannabis</span><i>✦</i>
+        <span>Aloe Vera</span><i>✦</i>
         <span>Romero &amp; mentol</span><i>✦</i>
         <span>Nutre la raíz</span><i>✦</i>
         <span>Brillo natural</span><i>✦</i>
-        <span>Fortalece el cabello</span><i>✦</i>
+        <span>Ortiga &amp; aloe</span><i>✦</i>
+        <span>Alcohol Herbal</span><i>✦</i>
         <span>Sin sulfatos</span><i>✦</i>
-        <span>Con extracto de cannabis</span><i>✦</i>
+        <span>Aloe Vera</span><i>✦</i>
         <span>Romero &amp; mentol</span><i>✦</i>
         <span>Nutre la raíz</span><i>✦</i>
         <span>Brillo natural</span><i>✦</i>
-        <span>Fortalece el cabello</span><i>✦</i>
+        <span>Ortiga &amp; aloe</span><i>✦</i>
+        <span>Alcohol Herbal</span><i>✦</i>
       </div>
     </div>
+
+    <!-- ============ CATÁLOGO ============ -->
+    <section class="section catalog" id="catalogo">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow" data-reveal>Línea completa</p>
+          <h2 class="section__title" data-reveal>Cuatro fórmulas, <em>un mismo ritual</em></h2>
+          <p class="section__sub" data-reveal>
+            Elige la tuya y pídelo directo por WhatsApp — envíos a toda Colombia.
+          </p>
+        </header>
+
+        <div class="p-grid">
+          <!-- 01 -->
+          <article class="p-card" data-reveal>
+            <div class="p-card__media">
+              <img src="assets/product-1.jpg" alt="Shampoo Herbal Aloe Vera — Savera Botánico" loading="lazy" width="1024" height="1536">
+              <span class="p-card__flag">Más vendido</span>
+              <span class="p-card__cat">Shampoo</span>
+              <span class="p-card__price"><small>Solo</small>$18.000</span>
+            </div>
+            <div class="p-card__body">
+              <h3>Aloe Vera</h3>
+              <p class="p-card__claim">Cabello sano, fuerte y lleno de vida</p>
+              <p class="p-card__desc">Limpia a fondo sin resecar y devuelve la elasticidad a la fibra. Ideal para cabello seco o dañado por el calor y el sol.</p>
+              <ul class="p-card__chips">
+                <li>Hidrata y suaviza</li>
+                <li>Aporta brillo</li>
+                <li>Combate la resequedad</li>
+                <li>Más manejarle</li>
+              </ul>
+              <div class="p-card__foot">
+                <div class="p-card__pricing">
+                  <strong class="p-card__amount">$18.000</strong>
+                  <span class="p-card__size">50 ml</span>
+                </div>
+                <a class="btn btn--wa btn--sm" href="https://wa.me/573144614499?text=Hola%2C%20me%20interesa%20el%20Shampoo%20Herbal%20Aloe%20Vera%20de%20Savera%20Botanico%20(%2418.000).%20%C2%BFPedirlo%3F" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm4.52 11.97c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.73 2.64 4.19 3.7.59.26 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+                  Pedir
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="p-card" data-reveal>
+            <div class="p-card__media">
+              <img src="assets/product-2.jpg" alt="Shampoo Herbal Aloe Vera y Romero — Savera Botánico" loading="lazy" width="1086" height="1448">
+              <span class="p-card__cat">Shampoo</span>
+              <span class="p-card__price"><small>Solo</small>$18.000</span>
+            </div>
+            <div class="p-card__body">
+              <h3>Aloe Vera y Romero</h3>
+              <p class="p-card__claim">Cabello sano, fuerte y brillante</p>
+              <p class="p-card__desc">El aloe hidrata en profundidad y el romero activa la circulación del cuero cabelludo para una raíz más viva y con cuerpo.</p>
+              <ul class="p-card__chips">
+                <li>Hidrata y suaviza</li>
+                <li>Aporta brillo</li>
+                <li>Combate la resequedad</li>
+                <li>Más manejarle</li>
+              </ul>
+              <div class="p-card__foot">
+                <div class="p-card__pricing">
+                  <strong class="p-card__amount">$18.000</strong>
+                  <span class="p-card__size">50 ml</span>
+                </div>
+                <a class="btn btn--wa btn--sm" href="https://wa.me/573144614499?text=Hola%2C%20me%20interesa%20el%20Shampoo%20Herbal%20Aloe%20Vera%20y%20Romero%20de%20Savera%20Botanico%20(%2418.000).%20%C2%BFPedirlo%3F" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm4.52 11.97c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.73 2.64 4.19 3.7.59.26 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+                  Pedir
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="p-card" data-reveal>
+            <div class="p-card__media">
+              <img src="assets/product-3.jpg" alt="Shampoo Herbal Romero, Aloe Vera y Ortiga — Savera Botánico" loading="lazy" width="1086" height="1448">
+              <span class="p-card__cat">Shampoo</span>
+              <span class="p-card__price"><small>Solo</small>$18.000</span>
+            </div>
+            <div class="p-card__body">
+              <h3>Romero, Aloe Vera y Ortiga</h3>
+              <p class="p-card__claim">Cabello fuerte, sano y brillante</p>
+              <p class="p-card__desc">La mezcla más completa: romero fortalece, aloe nutre y la ortiga ayuda a controlar la caída y el exceso de grasa.</p>
+              <ul class="p-card__chips">
+                <li>Hidrata y suaviza</li>
+                <li>Aporta brillo</li>
+                <li>Combate la resequedad</li>
+                <li>Más manejarle</li>
+              </ul>
+              <div class="p-card__foot">
+                <div class="p-card__pricing">
+                  <strong class="p-card__amount">$18.000</strong>
+                  <span class="p-card__size">50 ml</span>
+                </div>
+                <a class="btn btn--wa btn--sm" href="https://wa.me/573144614499?text=Hola%2C%20me%20interesa%20el%20Shampoo%20Herbal%20Romero%2C%20Aloe%20Vera%20y%20Ortiga%20de%20Savera%20Botanico%20(%2418.000).%20%C2%BFPedirlo%3F" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm4.52 11.97c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.73 2.64 4.19 3.7.59.26 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+                  Pedir
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="p-card p-card--alt" data-reveal>
+            <div class="p-card__media">
+              <img src="assets/product-4.jpg" alt="Alcohol Herbal spray — Savera Botánico" loading="lazy" width="1086" height="1448">
+              <span class="p-card__cat p-card__cat--alt">Spray</span>
+              <span class="p-card__price p-card__price--alt"><small>Solo</small>$8.000</span>
+            </div>
+            <div class="p-card__body">
+              <h3>Alcohol Herbal</h3>
+              <p class="p-card__claim">Alivio y bienestar para tu cuerpo</p>
+              <p class="p-card__desc">Spray de uso externo con cannabis, romero y otras hierbas. Calma la inflamación, relaja los músculos y alivia el dolor.</p>
+              <ul class="p-card__chips">
+                <li>Calma la inflamación</li>
+                <li>Relaja los músculos</li>
+                <li>Alivia el dolor</li>
+                <li>Uso externo</li>
+              </ul>
+              <div class="p-card__foot">
+                <div class="p-card__pricing">
+                  <strong class="p-card__amount">$8.000</strong>
+                  <span class="p-card__size">50 ml</span>
+                </div>
+                <a class="btn btn--wa btn--sm" href="https://wa.me/573144614499?text=Hola%2C%20me%20interesa%20el%20Alcohol%20Herbal%20de%20Savera%20Botanico%20(%248.000).%20%C2%BFPedirlo%3F" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm4.52 11.97c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.73 2.64 4.19 3.7.59.26 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+                  Pedir
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="catalog__note" data-reveal>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 5.2 6 10a6 6 0 0 1-12 0c0-4.8 6-10 6-10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          Fórmulas sin sulfatos ni parabenos · Fabricado en Colombia · Pagos contra entrega en la región
+        </p>
+      </div>
+    </section>
 
     <!-- ============ PRODUCTO 360 ============ -->
     <section class="section product" id="producto">
@@ -426,6 +571,10 @@
             <div class="acc__body"><p>Con lavados diarios, un frasco rinde aproximadamente entre 3 y 4 semanas según la longitud y densidad del cabello.</p></div>
           </div>
           <div class="acc__item" data-reveal>
+            <button class="acc__btn" aria-expanded="false"><span>¿Cuánto cuesta y cómo lo pido?</span><i></i></button>
+            <div class="acc__body"><p>Los tres shampoos Herbal cuestan <strong>$18.000</strong> y el Alcohol Herbal <strong>$8.000</strong>. El pedido se hace por WhatsApp con mensaje precargado: te confirmamos disponibilidad, forma de pago y envío en el mismo chat.</p></div>
+          </div>
+          <div class="acc__item" data-reveal>
             <button class="acc__btn" aria-expanded="false"><span>¿Puedo distribuir el producto?</span><i></i></button>
             <div class="acc__body"><p>Sí. Trabajamos con farmacias, peluquerías, tiendas naturistas y distribuidores en la región. Escríbenos desde el formulario y te contactamos con la información comercial.</p></div>
           </div>
@@ -528,6 +677,7 @@
 
       <nav class="footer__col" aria-label="Producto">
         <h4>Producto</h4>
+        <a href="#catalogo">Catálogo y precios</a>
         <a href="#producto">Visor 360°</a>
         <a href="#beneficios">Beneficios</a>
         <a href="#ingredientes">Ingredientes</a>

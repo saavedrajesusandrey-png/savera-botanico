@@ -37,6 +37,23 @@
   addEventListener("scroll", onScrollHeader, { passive: true });
   onScrollHeader();
 
+  /* ---------- Barra de progreso de lectura ---------- */
+  const progress = $("#scrollProgress");
+  if (progress) {
+    let ticking = false;
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const pct = max > 0 ? Math.min(100, (scrollY / max) * 100) : 0;
+      progress.style.width = pct + "%";
+      ticking = false;
+    };
+    addEventListener("scroll", () => {
+      if (!ticking) { requestAnimationFrame(updateProgress); ticking = true; }
+    }, { passive: true });
+    addEventListener("resize", updateProgress);
+    updateProgress();
+  }
+
   // Enlace activo según sección visible
   const sections = $$("main section[id]");
   const navLinks = $$(".nav__link");
