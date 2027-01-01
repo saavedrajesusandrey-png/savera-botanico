@@ -669,17 +669,6 @@ body:has(.nav.is-open) .wa-float { opacity: 0; pointer-events: none; transform: 
 .step h3 { font-size: 1.4rem; margin-bottom: .55rem; color: var(--ink); }
 .step p { font-size: .93rem; color: var(--text-dim); }
 
-.warning {
-  margin-top: clamp(2.4rem, 5vw, 3.6rem);
-  display: flex; gap: 1.1rem; align-items: flex-start;
-  padding: 1.4rem 1.6rem; border-radius: var(--radius-sm);
-  background: rgba(232,185,35,.12); border: 1px solid rgba(232,185,35,.6);
-  box-shadow: 0 16px 34px -30px rgba(232,185,35,.9);
-}
-.warning svg { width: 26px; height: 26px; color: var(--gold-deep); flex-shrink: 0; margin-top: .15rem; }
-.warning p { font-size: .9rem; color: var(--text); line-height: 1.6; }
-.warning strong { color: var(--gold-deep); }
-
 /* ---------- Banner CTA: panel flotante esmeralda ---------- */
 .cta-wrap {
   padding: clamp(48px, 7vw, 96px) 0;
