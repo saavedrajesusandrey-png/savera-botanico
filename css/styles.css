@@ -616,19 +616,10 @@ body:has(.nav.is-open) .wa-float { opacity: 0; pointer-events: none; transform: 
 
 /* ---------- Ingredientes ---------- */
 .ingredients { background: linear-gradient(180deg, var(--bg), var(--bg-2)); }
-.ingredients__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
-.ingredients__visual { position: relative; display: grid; place-items: center; perspective: 1000px; }
-.ingredients__visual img {
-  width: min(360px, 80%); border-radius: 24px;
-  background: radial-gradient(70% 55% at 50% 38%, #123526, #050f0a 78%);
-  padding: 0;
-  box-shadow: 0 0 0 6px rgba(255,255,255,.75), 0 34px 60px -30px rgba(11,60,38,.55);
-}
-.ing-halo {
-  position: absolute; width: 84%; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, rgba(16,185,129,.22), rgba(232,185,35,.16) 55%, transparent 72%);
-  filter: blur(34px); animation: pulse 7s ease-in-out infinite;
-}
+.ingredients__grid { display: grid; gap: clamp(2.5rem, 6vw, 4rem); }
+.ingredients__list { width: min(840px, 100%); margin-inline: auto; }
+.ingredients__list .section__head { text-align: center; }
+.ingredients__list .section__head::after { margin-inline: auto; }
 
 .ing { display: grid; gap: .7rem; }
 .ing__item {
@@ -1061,8 +1052,6 @@ html { scrollbar-width: thin; scrollbar-color: var(--green) var(--bg-3); }
   .float-chip--1 { left: 4%; }
   .float-chip--2 { right: 4%; }
 
-  .ingredients__grid { grid-template-columns: 1fr; }
-  .ingredients__visual { order: -1; }
   .contact__grid { grid-template-columns: 1fr; }
   .section__head--left { text-align: center; margin-inline: auto; }
   .section__head--left .eyebrow::before { display: block; }
