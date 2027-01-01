@@ -44,7 +44,6 @@
 
       <nav class="nav" id="nav" aria-label="Navegación principal">
         <a href="#catalogo" class="nav__link">Productos</a>
-        <a href="#producto" class="nav__link">360°</a>
         <a href="#beneficios" class="nav__link">Beneficios</a>
         <a href="#ingredientes" class="nav__link">Ingredientes</a>
         <a href="#uso" class="nav__link">Modo de uso</a>
@@ -103,7 +102,7 @@
               Ver productos
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a href="#producto" class="btn btn--ghost btn--lg">Girar en 360°</a>
+            <a href="#beneficios" class="btn btn--ghost btn--lg">Ver beneficios</a>
           </div>
 
           <ul class="hero__badges" data-reveal>
@@ -156,7 +155,7 @@
         </div>
       </div>
 
-      <a href="#producto" class="scroll-hint" aria-label="Bajar a la sección producto">
+      <a href="#catalogo" class="scroll-hint" aria-label="Bajar al catálogo de productos">
         <span class="scroll-hint__track"><i></i></span>
         Desliza
       </a>
@@ -320,50 +319,6 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 5.2 6 10a6 6 0 0 1-12 0c0-4.8 6-10 6-10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
           Fórmulas sin sulfatos ni parabenos · Fabricado en Colombia · Pagos contra entrega en la región
         </p>
-      </div>
-    </section>
-
-    <!-- ============ PRODUCTO 360 ============ -->
-    <section class="section product" id="producto">
-      <div class="container">
-        <header class="section__head">
-          <p class="eyebrow" data-reveal>El producto</p>
-          <h2 class="section__title" data-reveal>Gíralo. <em>Míralo.</em> Tócalo.</h2>
-          <p class="section__sub" data-reveal>
-            Arrastra el frasco para explorarlo desde cualquier ángulo — o deja que rote solo.
-          </p>
-        </header>
-
-        <div class="viewer" data-reveal>
-          <div class="viewer__frame" id="viewerFrame" role="img" aria-label="Visor 360 grados del frasco Savera Botánico Shampoo">
-            <div class="viewer__glow" aria-hidden="true"></div>
-            <img src="assets/pasted-image-1.png" alt="Savera Botánico Shampoo — vista frontal" class="viewer__img is-active" data-frame="0" draggable="false">
-            <img src="assets/pasted-image-2.png" alt="Savera Botánico Shampoo — vista 3/4" class="viewer__img" data-frame="1" draggable="false">
-            <img src="assets/pasted-image-3.png" alt="Savera Botánico Shampoo — vista lateral" class="viewer__img" data-frame="2" draggable="false">
-            <img src="assets/pasted-image-4.png" alt="Savera Botánico Shampoo — vista posterior" class="viewer__img" data-frame="3" draggable="false">
-            <span class="viewer__hint" id="viewerHint">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Arrastra para rotar
-            </span>
-          </div>
-
-          <div class="viewer__side">
-            <ol class="viewer__angles">
-              <li class="is-active" data-goto="0"><button type="button"><span>01</span>Frente — etiqueta principal</button></li>
-              <li data-goto="1"><button type="button"><span>02</span>3/4 — perfil derecho</button></li>
-              <li data-goto="2"><button type="button"><span>03</span>Lateral — instrucciones</button></li>
-              <li data-goto="3"><button type="button"><span>04</span>Dorso — composición</button></li>
-            </ol>
-
-            <div class="viewer__specs">
-              <div><dt>Formato</dt><dd>50 ml</dd></div>
-              <div><dt>Fórmula</dt><dd>Sin sulfatos</dd></div>
-              <div><dt>Uso</dt><dd>Diario</dd></div>
-            </div>
-
-            <a href="#contacto" class="btn btn--gold">Quiero distribuirlo</a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -532,35 +487,6 @@
       </div>
     </section>
 
-    <!-- ============ GALERÍA 3D ============ -->
-    <section class="section gallery" id="galeria">
-      <div class="container">
-        <header class="section__head">
-          <p class="eyebrow" data-reveal>Galería</p>
-          <h2 class="section__title" data-reveal>Cuatro ángulos, <em>un solo ritual</em></h2>
-        </header>
-
-        <div class="gallery__grid">
-          <figure class="g-card g-card--tall" data-reveal data-parallax="0.06" data-tilt data-tilt-max="7">
-            <img src="assets/pasted-image-1.png" alt="Frasco Savera Botánico Shampoo, vista frontal" loading="lazy" width="850" height="1142">
-            <figcaption><span>01</span>Frente</figcaption>
-          </figure>
-          <figure class="g-card" data-reveal data-parallax="0.1" data-tilt data-tilt-max="7">
-            <img src="assets/pasted-image-2.png" alt="Frasco Savera Botánico Shampoo, vista tres cuartos" loading="lazy" width="850" height="1142">
-            <figcaption><span>02</span>Perfil</figcaption>
-          </figure>
-          <figure class="g-card" data-reveal data-parallax="0.08" data-tilt data-tilt-max="7">
-            <img src="assets/pasted-image-3.png" alt="Frasco Savera Botánico Shampoo, vista lateral" loading="lazy" width="850" height="1142">
-            <figcaption><span>03</span>Instrucciones</figcaption>
-          </figure>
-          <figure class="g-card g-card--tall" data-reveal data-parallax="0.05" data-tilt data-tilt-max="7">
-            <img src="assets/pasted-image-4.png" alt="Frasco Savera Botánico Shampoo, vista posterior" loading="lazy" width="850" height="1142">
-            <figcaption><span>04</span>Composición</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ BANNER CTA ============ -->
     <section class="cta-wrap">
       <div class="container">
@@ -723,7 +649,6 @@
       <nav class="footer__col" aria-label="Producto">
         <h4>Producto</h4>
         <a href="#catalogo">Catálogo y precios</a>
-        <a href="#producto">Visor 360°</a>
         <a href="#beneficios">Beneficios</a>
         <a href="#ingredientes">Ingredientes</a>
         <a href="#uso">Modo de uso</a>
@@ -731,7 +656,6 @@
 
       <nav class="footer__col" aria-label="Marca">
         <h4>Marca</h4>
-        <a href="#galeria">Galería</a>
         <a href="#faq">Preguntas frecuentes</a>
         <a href="#contacto">Contacto</a>
         <a href="https://wa.me/573144614499?text=Hola%2C%20vengo%20del%20sitio%20web%20de%20Savera%20Botanico" target="_blank" rel="noopener">WhatsApp: +57 314 461 4499</a>

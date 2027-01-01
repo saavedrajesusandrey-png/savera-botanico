@@ -101,7 +101,7 @@
     addEventListener("mousedown", () => cursor.classList.add("is-down"));
     addEventListener("mouseup", () => cursor.classList.remove("is-down"));
 
-    const HOVERABLE = "a, button, input, select, textarea, [data-tilt], .viewer__frame";
+    const HOVERABLE = "a, button, input, select, textarea, [data-tilt]";
     document.addEventListener("mouseover", e => {
       cursor.classList.toggle("is-hover", !!e.target.closest(HOVERABLE));
     });
@@ -162,71 +162,6 @@
         frames[hf].classList.add("is-active");
       }, 1600);
     }
-  }
-
-  /* ---------- Visor 360° ---------- */
-  const frame = $("#viewerFrame");
-  if (frame) {
-    const imgs = $$(".viewer__img", frame);
-    const dots = $$(".viewer__angles li");
-    const hint = $("#viewerHint");
-    const N = imgs.length;
-    let idx = 0, auto = true, dragging = false, startX = 0, startIdx = 0;
-
-    const show = i => {
-      idx = ((i % N) + N) % N;
-      imgs.forEach((im, k) => im.classList.toggle("is-active", k === idx));
-      dots.forEach((d, k) => d.classList.toggle("is-active", k === idx));
-    };
-
-    // Rotación automática suave (siempre vuelve tras dejar de interactuar)
-    let autoTimer = null, resumeTimer = null;
-    const startAuto = () => {
-      if (prefersReduced) return;
-      clearInterval(autoTimer);
-      autoTimer = setInterval(() => { if (auto && !dragging) show(idx + 1); }, 2600);
-    };
-    const scheduleResume = () => {
-      clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => { auto = true; startAuto(); }, 5000);
-    };
-    startAuto();
-
-    const stopAuto = () => {
-      auto = false;
-      clearInterval(autoTimer);
-      hint?.classList.add("is-gone");
-      scheduleResume(); // gira solo otra vez a los 5 s
-    };
-
-    frame.addEventListener("pointerdown", e => {
-      dragging = true; startX = e.clientX; startIdx = idx;
-      frame.classList.add("is-dragging");
-      frame.setPointerCapture(e.pointerId);
-      stopAuto();
-    });
-    frame.addEventListener("pointermove", e => {
-      if (!dragging) return;
-      const dx = e.clientX - startX;
-      const step = Math.round(dx / 70); // 70px por cuadro
-      show(startIdx + step);
-    });
-    const endDrag = () => { dragging = false; frame.classList.remove("is-dragging"); };
-    frame.addEventListener("pointerup", endDrag);
-    frame.addEventListener("pointercancel", endDrag);
-
-    dots.forEach(d => d.querySelector("button").addEventListener("click", () => {
-      stopAuto();
-      show(parseInt(d.dataset.goto, 10));
-    }));
-
-    // Pausa auto-rotación cuando no está en pantalla
-    new IntersectionObserver(es => {
-      es.forEach(e => {
-        if (e.isIntersecting) { if (auto) startAuto(); }
-        else clearInterval(autoTimer);
-      });
-    }, { threshold: .3 }).observe(frame);
   }
 
   /* ---------- Partículas del hero (polen dorado) ---------- */
